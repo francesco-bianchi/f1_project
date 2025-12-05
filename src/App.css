@@ -1,38 +1,81 @@
-.App {
-  text-align: center;
-}
+/* BASE THEME */
+:root { --bg-color: #121212; --card-bg: #1e1e1e; --text-primary: #fff; --text-secondary: #aaa; --accent: #e10600; }
+body { margin: 0; font-family: 'Titillium Web', sans-serif; background: var(--bg-color); color: var(--text-primary); }
+.f1-dashboard { min-height: 100vh; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* HEADER & TABS */
+.header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; margin-bottom: 20px; padding-bottom: 20px; }
+.header-content { display: flex; align-items: center; gap: 15px; }
+.header-text h1 { margin: 0; font-style: italic; text-transform: uppercase; }
+.year-select { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 6px; font-size: 1rem; }
+.tabs-container { overflow-x: auto; margin-bottom: 20px; }
+.tabs { display: flex; gap: 10px; }
+.tab { background: #2a2a2a; border: none; color: #888; padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: bold; }
+.tab.active { background: var(--accent); color: white; }
+.live-dot-tab { width: 8px; height: 8px; background: white; border-radius: 50%; animation: blink 1s infinite; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* CARDS & GRIDS */
+.meetings-grid, .drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.meeting-card, .driver-card { background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid #333; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s; }
+.meeting-card:hover, .driver-card:hover { transform: translateY(-3px); border-color: #555; }
+.meeting-info h3, .driver-info h3 { margin: 0 0 5px 0; font-size: 1.1rem; }
+.meeting-location, .driver-team { font-size: 0.9rem; color: #aaa; display: flex; align-items: center; gap: 5px; }
+.team-color-bar { width: 6px; height: 40px; border-radius: 3px; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* DETAILS */
+.detail-view-container, .driver-detail-container { background: #1a1a1a; padding: 30px; border-radius: 16px; border: 1px solid #333; }
+.back-button { background: none; border: none; color: #888; cursor: pointer; font-size: 1rem; display: flex; align-items: center; gap: 5px; margin-bottom: 20px; }
+.back-button:hover { color: white; }
+.meeting-header-hero h1 { font-size: 2.5rem; margin: 0; font-style: italic; }
+.sessions-timeline { margin-top: 30px; }
+.timeline-list { display: flex; flex-direction: column; gap: 15px; }
+.timeline-item { background: #252525; padding: 15px; border-radius: 8px; display: flex; gap: 20px; align-items: center; }
+.session-badge-timeline { background: #333; padding: 5px 10px; border-radius: 4px; font-weight: bold; min-width: 80px; text-align: center; }
+.winner-label { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+.winner-name { font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; }
 
-.App-link {
-  color: #61dafb;
-}
+/* LIVE CONSOLE */
+.live-dashboard-grid { display: flex; flex-direction: column; gap: 15px; }
+.live-status-bar { display: flex; justify-content: space-between; padding: 10px 20px; background: #1a1a1a; border-radius: 8px; font-weight: bold; border-left: 5px solid #00ff00; }
+.status-YELLOW { border-left-color: #ffff00; } .status-SC { border-left-color: #ffa500; } .status-RED { border-left-color: #ff0000; }
+.weather-info { display: flex; gap: 15px; font-size: 0.9rem; color: #ccc; }
+.live-content-wrapper { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+.live-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+.live-table th { background: #1a1a1a; color: #888; padding: 12px; text-transform: uppercase; font-size: 0.85rem; text-align: left; }
+.live-table tbody tr { background: #252525; transition: transform 0.2s; }
+.pos-col { text-align: center; font-weight: bold; border-left: 3px solid transparent; }
+.live-table tr:nth-child(1) .pos-col { color: #FFD700; border-color: #FFD700; }
+.driver-live-info { display: flex; align-items: center; gap: 12px; }
+.team-stripe { width: 4px; height: 24px; border-radius: 2px; }
+.driver-acronym { font-family: 'Arial Black', sans-serif; letter-spacing: 1px; }
+.sector-col { text-align: center; font-family: monospace; color: #444; }
+.sector-col.done { color: #fff; }
+.time-col { text-align: right; padding-right: 20px; font-family: monospace; }
+.final-time { color: #00ff00; font-weight: 800; font-size: 1.1rem; text-shadow: 0 0 8px rgba(0,255,0,0.5); }
+.running-time { color: #e10600; font-weight: bold; animation: blink 1.5s infinite; }
+.tyre-badge { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; background: #222; display: flex; align-items: center; justify-content: center; font-weight: bold; position: relative; font-size: 0.8rem; }
+.tyre-age { position: absolute; bottom: -12px; font-size: 0.65rem; background: #111; color: #aaa; padding: 0 2px; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* SIDEBAR */
+.sidebar-section { background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+.sidebar-section h4 { border-bottom: 1px solid #333; padding-bottom: 8px; margin-top: 0; color: #888; display: flex; gap: 8px; align-items: center; }
+.scrolling-feed { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.feed-item { background: #252525; padding: 8px; border-radius: 4px; border-left: 2px solid #e10600; font-size: 0.85rem; }
+.feed-time { color: #666; font-weight: bold; font-size: 0.75rem; display: block; margin-bottom: 4px; }
+.play-btn { display: flex; align-items: center; gap: 5px; color: #00a0e9; text-decoration: none; font-weight: bold; margin-top: 5px; }
+
+/* STANDINGS */
+.standings-container { display: flex; gap: 20px; flex-wrap: wrap; }
+.standings-column { flex: 1; background: #1e1e1e; padding: 20px; border-radius: 12px; }
+.standings-header-box { display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #333; margin-bottom: 15px; padding-bottom: 10px; }
+.standings-table td { padding: 10px; border-bottom: 1px solid #2a2a2a; }
+.driver-cell-st { display: flex; align-items: center; gap: 10px; }
+.color-marker { width: 4px; height: 20px; border-radius: 2px; }
+.points-cell { font-weight: bold; text-align: right; }
+
+/* UTILS */
+.spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: var(--accent); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.loading-state, .empty-state { text-align: center; padding: 50px; color: #666; }
